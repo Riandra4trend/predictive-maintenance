@@ -1,0 +1,28 @@
+{
+  "name": "predictive-maintenance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Asset Health Monitor prototype. This version is the single product version of every component",
+  "scripts": {
+    "setup": "uv sync && npm --prefix web install",
+    "version": "node -p \"require('./package.json').version\"",
+    "test": "npm run test:py && npm run test:web",
+    "test:py": "uv run pytest",
+    "test:web": "npm --prefix web run test",
+    "lint": "npm run lint:py && npm run lint:web",
+    "lint:py": "uv run ruff check simulator pipeline api && uv run ruff format --check simulator pipeline api",
+    "lint:web": "npm --prefix web run lint",
+    "format": "uv run ruff format simulator pipeline api && npm --prefix web run format",
+    "typecheck": "uv run mypy && npm --prefix web run typecheck",
+    "check": "npm run lint && npm run typecheck",
+    "build": "npm --prefix web run build",
+    "ci": "npm run check && npm run test && npm run build",
+    "demo": "uv run asset-health build",
+    "evaluate": "uv run asset-health evaluate",
+    "retrain": "uv run asset-health retrain --asset",
+    "api": "uv run uvicorn health_api.main:app --host 127.0.0.1 --port 8000 --no-access-log",
+    "web": "npm --prefix web run dev",
+    "screenshots": "npm --prefix web run screenshots",
+    "compose:check": "docker compose config --quiet"
+  }
+}

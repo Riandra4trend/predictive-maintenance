@@ -1,0 +1,28 @@
+name: asset-health
+
+services:
+  api:
+    build:
+      context: .
+      args:
+        APP_VERSION: "0.1.0"
+    image: asset-health:0.1.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ASSET_HEALTH_DATA_DIR: /data
+      LOG_LEVEL: info
+    volumes:
+      - asset-health-data:/data
+
+  demo:
+    image: asset-health:0.1.0
+    profiles: ["demo"]
+    command: ["uv", "run", "--no-sync", "asset-health", "build"]
+    environment:
+      ASSET_HEALTH_DATA_DIR: /data
+    volumes:
+      - asset-health-data:/data
+
+volumes:
+  asset-health-data: {}

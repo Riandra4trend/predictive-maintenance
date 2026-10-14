@@ -1,0 +1,130 @@
+.layout {
+	display: grid;
+	grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+	gap: var(--space-4);
+	align-items: start;
+}
+
+.list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: var(--space-2);
+}
+
+.item,
+.itemSelected {
+	width: 100%;
+	display: grid;
+	gap: 3px;
+	padding: 10px 12px;
+	text-align: left;
+	background: var(--color-surface);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-2);
+}
+
+.item:hover {
+	border-color: var(--color-line-strong);
+}
+
+.itemSelected {
+	background: var(--color-selected);
+	border-color: var(--color-ink);
+}
+
+.itemHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.itemTag {
+	font-weight: var(--weight-bold);
+	font-size: var(--text-md);
+}
+
+.itemName {
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+}
+
+.itemRange {
+	font-weight: var(--weight-semibold);
+	font-variant-numeric: tabular-nums;
+}
+
+.itemMedian {
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+	font-variant-numeric: tabular-nums;
+}
+
+.detail {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.head {
+	display: grid;
+	gap: 4px;
+}
+
+.asset {
+	font-weight: var(--weight-semibold);
+	font-size: var(--text-md);
+}
+
+.headline {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.range {
+	font-size: var(--text-2xl);
+	font-weight: var(--weight-semibold);
+	letter-spacing: -0.01em;
+}
+
+.muted {
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+}
+
+.axisNote {
+	color: var(--color-muted);
+	font-size: var(--text-2xs);
+	text-align: center;
+	margin-top: -6px;
+}
+
+.trend {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.trendTitle {
+	font-size: var(--text-xs);
+	font-weight: var(--weight-semibold);
+	color: var(--color-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.table {
+	font-size: var(--text-xs);
+}
+
+.table td {
+	padding: 5px 8px 5px 0;
+	border-bottom: 1px solid var(--color-surface-sunken);
+}
+
+@media (max-width: 1023px) {
+	.layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

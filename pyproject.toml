@@ -1,0 +1,60 @@
+[project]
+name = "predictive-maintenance"
+version = "0.1.0"
+description = "Workspace root. The product version lives in the root package.json, not here"
+requires-python = ">=3.12,<3.13"
+dependencies = ["plant-sim", "asset-health", "health-api"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["simulator", "pipeline", "api"]
+
+[tool.uv.sources]
+plant-sim = { workspace = true }
+asset-health = { workspace = true }
+health-api = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4",
+  "httpx2>=0.1",
+  "ruff>=0.14",
+  "mypy>=1.18",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["simulator/tests", "pipeline/tests", "api/tests"]
+pythonpath = ["simulator/tests", "pipeline/tests", "api/tests"]
+addopts = "-q --import-mode=importlib -p no:cacheprovider"
+filterwarnings = [
+  "error::DeprecationWarning:plant_sim.*",
+  "error::DeprecationWarning:asset_health.*",
+  "error::DeprecationWarning:health_api.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["web", "data"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "ANN", "T20", "C4", "PT", "PIE", "RET", "NPY"]
+ignore = ["ANN401", "N803", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/tests/*" = ["ANN"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["simulator/plant_sim", "pipeline/asset_health", "api/health_api"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "sklearn.*", "joblib.*", "duckdb.*"]
+ignore_missing_imports = true

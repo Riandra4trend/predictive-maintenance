@@ -1,0 +1,96 @@
+{
+  "label": "synthetic",
+  "version": "0.1.0",
+  "generated_at": "2026-10-13T23:46:01+00:00",
+  "conditions": {
+    "data": "synthetic plant from plant_sim, 24 assets per plant, 49 days, the first 21 healthy for training",
+    "plant_seeds": [
+      101,
+      202,
+      303
+    ],
+    "run_to_failure_seed": 7,
+    "sample_seconds": 60,
+    "window_minutes": 30,
+    "target_false_alerts_per_asset_day": 0.02,
+    "open_after_windows": 2,
+    "prognostic_horizon_alpha": 0.1
+  },
+  "detection": {
+    "plants": 3,
+    "assets": 72,
+    "unmonitored_assets": 0,
+    "asset_days": 2016.0,
+    "machine_faults": 18,
+    "detected": 18,
+    "recall": 1.0,
+    "machine_alerts": 33,
+    "true_alerts": 18,
+    "false_alerts": 15,
+    "precision": 0.545,
+    "false_alerts_per_asset_day": 0.0074,
+    "sensor_induced_false_alerts": 1,
+    "median_delay_hours": 25.9,
+    "median_lead_hours_before_limit": 125.8,
+    "bearing_faults_with_lead_time": 4,
+    "sensor_faults": 21,
+    "sensor_rejected": 20,
+    "sensor_rejection_rate": 0.952,
+    "sensor_identified": 20,
+    "sensor_identification_rate": 0.952,
+    "sensor_type_correct": 20,
+    "sensor_alerts": 21,
+    "false_sensor_alerts": 1,
+    "calibration_replay_alerts_per_day": 0.0008,
+    "by_fault": [
+      {
+        "fault": "bearing_wear",
+        "injected": 5,
+        "detected": 5,
+        "median_delay_hours": 129.8
+      },
+      {
+        "fault": "cavitation",
+        "injected": 4,
+        "detected": 4,
+        "median_delay_hours": 14.9
+      },
+      {
+        "fault": "misalignment",
+        "injected": 9,
+        "detected": 9,
+        "median_delay_hours": 2.6
+      }
+    ]
+  },
+  "remaining_life": {
+    "trajectories": 20,
+    "with_estimate": 20,
+    "estimates": 1286,
+    "rmse_hours": 36.7,
+    "mae_hours": 20.2,
+    "p10_p90_coverage": 0.442,
+    "mean_prognostic_horizon_hours": 132.8,
+    "mean_prognostic_horizon_share_of_life": 0.499,
+    "rmse_by_life_used": [
+      {
+        "from": 0.0,
+        "to": 0.5,
+        "rmse_hours": 63.2,
+        "estimates": 404
+      },
+      {
+        "from": 0.5,
+        "to": 0.75,
+        "rmse_hours": 15.4,
+        "estimates": 440
+      },
+      {
+        "from": 0.75,
+        "to": 1.0,
+        "rmse_hours": 4.5,
+        "estimates": 442
+      }
+    ]
+  }
+}

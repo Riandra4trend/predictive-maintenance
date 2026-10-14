@@ -1,0 +1,96 @@
+.bars {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: minmax(110px, 0.9fr) 1.6fr 44px;
+	align-items: center;
+	gap: 10px;
+	font-size: var(--text-xs);
+}
+
+.name {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.track {
+	height: 10px;
+	background: var(--color-surface-sunken);
+	border-radius: 0 4px 4px 0;
+	overflow: hidden;
+}
+
+.fill,
+.fillLead {
+	display: block;
+	height: 100%;
+	border-radius: 0 4px 4px 0;
+	background: var(--color-regime-2);
+}
+
+.fillLead {
+	background: var(--color-ink);
+}
+
+.value {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	font-weight: var(--weight-semibold);
+}
+
+.columns {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(64px, 1fr);
+	gap: 12px;
+	overflow-x: auto;
+}
+
+.column {
+	display: grid;
+	grid-template-rows: auto 120px auto auto;
+	gap: 4px;
+	justify-items: center;
+	font-size: var(--text-xs);
+}
+
+.columnValue {
+	font-weight: var(--weight-semibold);
+	font-variant-numeric: tabular-nums;
+}
+
+.columnTrack {
+	width: 22px;
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+	background: var(--color-surface-sunken);
+	border-radius: 4px 4px 0 0;
+}
+
+.columnFill {
+	display: block;
+	width: 100%;
+	background: var(--color-ink);
+	border-radius: 4px 4px 0 0;
+}
+
+.columnCount {
+	color: var(--color-muted);
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.columnLabel {
+	color: var(--color-muted);
+}

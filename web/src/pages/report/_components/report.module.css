@@ -1,0 +1,60 @@
+.layout {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: var(--space-3);
+	margin-bottom: var(--space-3);
+}
+
+.table {
+	font-size: var(--text-xs);
+	max-width: 640px;
+}
+
+.table th {
+	text-align: left;
+	color: var(--color-muted);
+	font-weight: var(--weight-medium);
+	padding: 4px 12px 6px 0;
+	border-bottom: 1px solid var(--color-line);
+}
+
+.table td {
+	padding: 6px 12px 6px 0;
+	border-bottom: 1px solid var(--color-surface-sunken);
+}
+
+.badge {
+	padding: 4px 12px;
+	border: 1px solid var(--color-line-strong);
+	border-radius: var(--radius-pill);
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-semibold);
+}
+
+.conditions {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: var(--space-2) var(--space-5);
+	margin: 0;
+	font-size: var(--text-xs);
+}
+
+.condition {
+	display: grid;
+	gap: 2px;
+}
+
+.condition dt {
+	color: var(--color-muted);
+}
+
+.condition dd {
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+}

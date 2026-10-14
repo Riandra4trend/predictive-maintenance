@@ -1,0 +1,13 @@
+.git
+.venv
+.ruff_cache
+.mypy_cache
+.pytest_cache
+**/__pycache__
+data
+docs
+!docs/results
+web/node_modules
+web/dist
+web/test-results
+.env

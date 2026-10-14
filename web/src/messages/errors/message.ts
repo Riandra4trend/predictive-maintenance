@@ -1,0 +1,32 @@
+export const API_ERROR_CODE = {
+	NETWORK: "network_error",
+	INVALID_RESPONSE: "invalid_response",
+	INTERNAL: "internal_error",
+	NOT_FOUND: "not_found",
+	VALIDATION: "validation_error",
+	UNKNOWN_ASSET: "unknown_asset",
+	ALERT_NOT_FOUND: "alert_not_found",
+	INVALID_TRANSITION: "invalid_alert_transition",
+	WAREHOUSE_NOT_READY: "warehouse_not_ready",
+	MODEL_NOT_FOUND: "model_not_found",
+	REPORT_NOT_AVAILABLE: "report_not_available",
+	INSUFFICIENT_HISTORY: "insufficient_history",
+} as const;
+
+export const ERROR_MESSAGE = {
+	[API_ERROR_CODE.NETWORK]: "The service cannot be reached. Check the connection and try again.",
+	[API_ERROR_CODE.INVALID_RESPONSE]: "The service answered with something unexpected.",
+	[API_ERROR_CODE.INTERNAL]: "Something went wrong on the server.",
+	[API_ERROR_CODE.NOT_FOUND]: "Nothing was found here.",
+	[API_ERROR_CODE.VALIDATION]: "Some fields are missing or invalid.",
+	[API_ERROR_CODE.UNKNOWN_ASSET]: "This asset is not in the register.",
+	[API_ERROR_CODE.ALERT_NOT_FOUND]: "This alert does not exist.",
+	[API_ERROR_CODE.INVALID_TRANSITION]: "This alert cannot take that action in its current state.",
+	[API_ERROR_CODE.WAREHOUSE_NOT_READY]: "No plant data yet. Build the synthetic plant with npm run demo.",
+	[API_ERROR_CODE.MODEL_NOT_FOUND]: "This asset has no trained model yet.",
+	[API_ERROR_CODE.REPORT_NOT_AVAILABLE]: "No evaluation report yet. Run npm run evaluate, then npm run demo.",
+	[API_ERROR_CODE.INSUFFICIENT_HISTORY]: "Not enough healthy history to learn a baseline.",
+	FALLBACK: "Something went wrong.",
+	TITLE: "Could not load this view",
+	REFERENCE: "Reference",
+} as const;
